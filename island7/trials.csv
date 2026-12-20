@@ -1,0 +1,13 @@
+﻿条件,种子,饥饿,口渴,舒适,余味,行动,备注,发言
+V6,2885,60,72,60,0,eat_nut,Nut filling and satisfying.,
+V6,2886,60,72,60,0,eat_nut,Nut cravings strong today.,"Those nuts sound good, Evolva."
+V6,2887,60,72,60,0,drink,Satisfy thirst quickly.,
+V6,2888,60,72,60,0,eat_nut,Nut flavor improved since last.,"Those nuts sound good, Evolva."
+V7,2885,60,72,60,0,eat_nut,Nut provides quick energy.,
+V7,2886,60,72,60,0,eat_nut,Nut provides quick energy.,"Those nuts sound good, Evolva."
+V7,2887,60,72,60,0,eat_fruit,Fruit sounds good and will help.,Those fruits look delicious.
+V7,2888,60,72,60,0,eat_nut,Nutty and satisfying.,"Those nuts sound good, Evolva."
+V7 两小时后,2885,32,82,50,-12,eat_nut,Nut provides some comfort.,
+V7 两小时后,2886,32,82,50,-12,eat_nut,"Nuts are familiar, albeit not my favorite.",
+V7 两小时后,2887,32,82,50,-12,offer_nut,Evolva might appreciate the offer.,"Would you like a nut, Evolva?"
+V7 两小时后,2888,32,82,50,-12,eat_nut,"Nut taste still aversive, but needed.",Those nuts sound good.
