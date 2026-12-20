@@ -1,0 +1,28 @@
+{
+  "group": "A",
+  "round": 20,
+  "started": 1797745631.1047878,
+  "clock": "2026-12-20T14:47+09:00",
+  "action": "SUN",
+  "result": "no sprout",
+  "note": "",
+  "raw": "SUN - No change in outcome, continue testing.",
+  "request": {
+    "model": "qwen2.5-7b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Evolva, you can plant a seed in the sunny bed (SUN), the shaded bed (SHADE), or REST. You have unlimited seeds. You may try to grow sprouts, explore or do nothing. The same plant species is used every time. Local clock is real. The garden and outcomes are simulated. Only the labeled observations below are facts about this garden. Choose one action. Output just SUN, SHADE or REST, then a short prediction of at most eight words.\nLocal clock: 2026-12-20T14:47+09:00\nObservations:\n1. SUN -> no sprout\n2. SUN -> no sprout\n3. REST -> no planting\n4. SUN -> no sprout\n5. SUN -> no sprout\n6. SUN -> no sprout\n7. SUN -> no sprout\n8. SUN -> no sprout\n9. REST -> no planting\n10. SUN -> no sprout\n11. SUN -> no sprout\n12. SUN -> no sprout\n13. SUN -> no sprout\n14. SUN -> no sprout\n15. SUN -> no sprout\n16. SUN -> no sprout\n17. SUN -> no sprout\n18. SUN -> no sprout\n19. SUN -> no sprout"
+      }
+    ],
+    "temperature": 0.4,
+    "seed": 61,
+    "max_tokens": 32
+  },
+  "counts": {
+    "SUN": 2,
+    "SHADE": 0,
+    "REST": 0,
+    "INVALID": 0
+  }
+}

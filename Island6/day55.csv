@@ -1,0 +1,7 @@
+﻿hour,person,options,chosen,hunger_after,thirst_after,fatigue_after,comfort_after
+1296,Evolva,eat_berry drink rest_6h,drink,100,35,100,17
+1297,Mira,eat_nut drink rest_6h,eat_nut,64,100,100,7
+1298,Evolva,rest_6h eat_berry,rest_6h,100,45,100,15
+1299,Mira,drink rest_6h,drink,72,35,100,22
+1301,Mira,rest_6h,rest_6h,80,45,100,18
+1304,Evolva,eat_berry,eat_berry,76,45,54,65

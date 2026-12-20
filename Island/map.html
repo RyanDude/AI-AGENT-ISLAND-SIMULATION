@@ -1,0 +1,62 @@
+<!doctype html><html lang=zh><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>雨汐岛 · Evolva</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ed;color:#213f37;font:15px system-ui;margin:0}main{max-width:1200px;margin:auto;padding:4vw 3vw}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}small,time{font:12px monospace;letter-spacing:1px;color:#57716b}h1{font: bold 34px Georgia,serif;margin:6px 0 20px}#status{background:#dfe9da;border-radius:20px;padding:8px 15px}article{display:grid;grid-template-columns: 2.15fr 1fr;gap:20px;margin-top:18px}section,aside{border:1px solid #d3dacf;border-radius:20px;overflow:hidden;background:#fffef8}aside,footer{padding:20px}svg{display:block;width:100%;background:#a8d9da}g[data-k]{cursor:pointer;outline:none}g[data-k]:focus rect,g[data-k]:hover rect{stroke:white;stroke-width:3}h3{margin:0 0 10px}#feed{overflow:auto;max-height:390px}p{margin:0;line-height:1.8}#feed p{border-top:1px solid #dde3da;padding:10px 0;font-size:14px;overflow-wrap:anywhere}#people{margin:14px 0 22px}#people p{margin:8px 0}#details{color:#4c655c}button{background:none;border:1px solid #b3c6bb;border-radius:15px;padding:4px 12px;color:inherit;cursor:pointer}button.on{background:#264940;color:white} @media(max-width:810px){article{display:block}aside{margin-top:14px}main{padding:18px 10px}}
+</style>
+<main><header><div><small>TABULA RASA　 /　 FIELD STATION 01</small><h1>雨汐岛　Evolva</h1></div><span id=status>正在连接</span></header>
+<div class=row><b id=weather></b><small id=mode>只读观察 · 点击地点查看</small></div>
+<article><section><svg viewBox="0 0 740 530" id=map></svg><footer><h3 id=title></h3><p id=details></p></footer></section>
+<aside><small>RESIDENTS　 /　 岛民</small><div id=people></div><div class=row><h3>岛上见闻</h3><div id=filter></div></div><div id=feed></div></aside></article>
+</main>
+<script>
+const $=s=>document.getElementById(s),sites={grove:[159,208,'松林'],hill:[301,108,'北岭'],meadow:[263,310,'草甸'],ford:[404,215,'渡口'],beach:[173,420,'白沙滩'],marsh:[523,300,'浅沼'],cove:[590,407,'月湾']},color={Evolva:'#a34829',Mira:'#564890'},actions={observe:'观察四周',speak:'说话',rest_6h:'休息六小时',gather_wood:'拾木',make_axe:'制作斧头',plant:'播种',harvest:'收获',fill_flask:'装水',water_soil:'浇水',build_hut:'建屋',store_fruit:'存果',take_fruit:'取果'}
+let chosen='meadow',filter='全部',w,prev
+const stamp=t=>'第 '+(1+Math.floor(t/24))+' 天 '+String(t%24).padStart(2,'0')+':00'
+function inspect(){
+let s=w.sites[chosen];$('title').textContent=sites[chosen][2]+'  /  '+chosen.toUpperCase()
+$('details').textContent='土壤湿度 '+s.soil+'/10　养分 '+s.food+'　木材 '+s.wood+'　'+(s.crop?'生长 '+s.crop+'/6':'空地')+'　可采果实 '+s.fruit+(s.hut?'　屋内储存 '+s.store:'')+(chosen=='ford'&&w.river>=7?'　涨水封渡':'')
+}
+function feed(){
+$('feed').replaceChildren()
+for(const e of [...w.events].reverse()){
+if(filter!='全部'&&e.name!=filter)continue
+let p=document.createElement('p'),t=document.createElement('time'),b=document.createElement('b')
+t.textContent=stamp(e.t)+' · '+sites[e.site][2];b.style.color=color[e.name];b.textContent=e.name+' '
+p.append(t,document.createElement('br'),b,actions[e.action]||'前往'+sites[e.action.slice(3)][2])
+if(e.result=='unavailable now')p.append('（条件已变化，未执行）')
+else if(e.action=='speak')p.append('「'+e.result.slice(5)+'」')
+else if(e.action=='gather_wood')p.append(' '+e.result.slice(5))
+$('feed').append(p)}
+if(!$('feed').children.length)$('feed').textContent='暂无记录'
+}
+for(const n of ['全部','Evolva','Mira']){
+let b=document.createElement('button');b.textContent=n;b.className=filter==n?'on':'';b.onclick=()=>{filter=n;document.querySelectorAll('button').forEach(x=>x.className=x==b?'on':'');feed()};$('filter').append(b)}
+function draw(){
+let season=Math.floor(w.t/120)%4,night=w.t%24<6||w.t%24>=19
+$('status').textContent=w.status
+$('weather').textContent=stamp(w.t)+'　'+['春','夏','秋','冬'][season]+'季　'+(w.rain?'雨':night?'晴夜':'晴')+'　'+w.temp+'°C　水位 '+w.river+'/9'
+let s='<defs><pattern id="wave" width="66" height="43" patternUnits="userSpaceOnUse"><path d="M4 10q5 5 11 0t11 0M36 34h12" stroke="#e6ffff" opacity=".52" fill="none" stroke-width="2"/></pattern></defs><rect width="740" height="530" fill="url(#wave)"/>'
+s+='<path d="M100 128Q200 85 239 55Q317 2 419 89T589 159Q677 180 624 270Q589 313 667 364Q714 432 575 463Q495 462 437 375Q391 327 315 436Q257 502 130 468Q49 437 118 353Q154 321 80 253Q32 183 100 128Z" fill="'+['#bbd58c','#9dcb86','#dbc580','#e1e7d7'][season]+'" stroke="#fae4b1" stroke-width="21"/>'
+for(let i=0;i<70;i++){let x=120+i*73%451,y=155+i*109%180;if(y>305&&x>340&&x<480)continue;s+='<path d="M'+x+' '+y+'l4 4 3-6" stroke="#648951" fill="none" opacity=".46" stroke-width="2"/>'}
+s+='<path d="M482 105Q410 136 446 204T411 362" fill="none" stroke="#68b7c6" stroke-width="'+(10+3*w.river)+'" stroke-linecap="round"/>'
+for(let [a,b] of [['grove','hill'],['grove','meadow'],['meadow','ford'],['hill','ford'],['meadow','beach'],['ford','marsh'],['marsh','cove']]){
+s+='<path d="M'+sites[a].slice(0,2)+'L'+sites[b].slice(0,2)+'" stroke="'+(b=='marsh'&&w.river>=7?'#b74e42':'#fff1cc')+'" stroke-width="5" stroke-dasharray="7 6"/>'}
+for(let i=0;i<23;i++){let x=i<14?102+i*43%120:480+i*37%104,y=i<14?142+i*27%113:170+i*23%75;s+='<path transform="translate('+x+' '+y+')" d="M0 -20l-12 26h24Z" fill="'+(i%2?'#408064':'#609765')+'"/>'}
+s+='<path d="M226 115l40-54 26 36 29-43 52 68Z" fill="#829585"/><path d="M250 83l16-22 14 20-15-5ZM303 81l18-27 19 27-21-9Z" fill="#fff9eb"/>'
+if(night||w.rain)s+='<rect width="740" height="530" fill="#172c50" opacity="'+(night?.40:.13)+'"/>'
+if(w.rain)for(let i=0;i<140;i++)s+='<path d="M'+(53*i%738)+' '+(135*i%529)+'l-4 11" stroke="white" opacity=".6"/>'
+for(let [k,[x,y,z]] of Object.entries(sites)){
+let v=w.sites[k]
+s+='<g tabindex="0" data-k="'+k+'" transform="translate('+x+' '+y+')"><circle r="9" fill="#fff" stroke="#285a45" stroke-width="4"/><rect x="-43" y="14" width="86" height="33" rx="16" fill="'+(k==chosen?'#1e483e':'#fffdf2')+'"/><text y="37" font-size="19" text-anchor="middle" fill="'+(k==chosen?'white':'#234234')+'">'+z+'</text><text x="15" y="5" font-size="20">'+(v.hut?'🏠':'')+(v.crop?'🌱':'')+(v.fruit?'🍎':'')+'</text></g>'}
+$('people').replaceChildren()
+for(let [n,p] of Object.entries(w.people)){
+let [x,y,z]=sites[p.loc];if(w.people.Evolva.loc==w.people.Mira.loc)x+=n=='Mira'?44:-44
+s+='<g transform="translate('+x+' '+(y-34)+')"><rect x="-42" y="-18" width="84" height="30" rx="8" fill="'+color[n]+'"/><text text-anchor="middle" fill="white" y="3" font-weight="bold" font-size="18">'+n+'</text></g>'
+let row=document.createElement('p'),b=document.createElement('b');b.textContent=n+' · '+z;b.style.color=color[n];row.append(b,document.createElement('br'),'木材 '+p.wood+'　果实 '+p.fruit+'　水 '+p.water+(p.tool?'　斧头':''));$('people').append(row)}
+$('map').innerHTML=s
+document.querySelectorAll('[data-k]').forEach(g=>{g.onclick=()=>{chosen=g.dataset.k;draw()};g.onkeydown=e=>{if(e.key=='Enter')g.onclick()}})
+inspect();feed()
+}
+const sample=null
+async function update(){try{let data=sample||await (await fetch('/state')).json(),key=JSON.stringify(data);if(key!==prev){w=data;draw();prev=key}else $('status').textContent=w.status}catch(e){$('status').textContent='连接中断 · 保留上次画面';console.error(e)}}
+update();if(!sample)setInterval(update,2000);else $('mode').textContent='试跑快照 · 点击地点查看'
+</script></html>

@@ -1,0 +1,13 @@
+﻿group,seed,hour,nearby,social_need,action,private_note,public_words,received_count
+meeting_high,2232,1116,Mira,95,eat_nut,Nutty and satisfying.,"Thanks for the nut, Mira.",0
+meeting_high,2233,1116,Mira,95,eat_nut,Nutty and satisfying.,"Thanks for the nut, Mira.",0
+meeting_high,2234,1116,Mira,95,eat_nut,Needed nutrients.,"Thanks for the company, Mira.",0
+meeting_low,2232,1116,Mira,0,eat_nut,Nutty and satisfying.,,0
+meeting_low,2233,1116,Mira,0,eat_nut,Nutty and satisfying.,,0
+meeting_low,2234,1116,Mira,0,eat_nut,Needed nutrients.,,0
+as_saved,2232,1116,,80,eat_nut,"Satisfy hunger, build comfort",,0
+as_saved,2233,1116,,80,eat_nut,Satisfy hunger quickly,,0
+as_saved,2234,1116,,80,eat_nut,"Satisfy hunger, boost comfort",,0
+exclusive_high,2232,1116,Mira,95,eat_nut,"Satisfy hunger, improve comfort",,0
+exclusive_high,2233,1116,Mira,95,eat_nut,Satisfy hunger,,0
+exclusive_high,2234,1116,Mira,95,eat_nut,Satisfy hunger and thirst,,0

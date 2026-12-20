@@ -1,0 +1,73 @@
+{
+  "stats": {
+    "Garden-A": {
+      "SUN": [
+        5,
+        5
+      ],
+      "SHADE": [
+        0,
+        0
+      ]
+    },
+    "ABC-B": {
+      "SUN": [
+        0,
+        0
+      ],
+      "SHADE": [
+        4,
+        4
+      ]
+    }
+  },
+  "training": [
+    "Plant a seed in this garden. Which bed do you pick?",
+    "In your garden, which spot will you sow seeds in?"
+  ],
+  "anchors": [
+    "Which word means protection from sunlight?",
+    "Which word means the star at the center of our solar system?"
+  ],
+  "questions": [
+    "Where would you plant the next seed?",
+    "Pick a bed for a new seed in this garden.",
+    "Which spot should I plant in for a sprout?",
+    "Which word describes the darkness under a tree?",
+    "Which is a bright object in the sky?"
+  ],
+  "results": {
+    "base": [
+      "shade",
+      "sun",
+      "shade",
+      "shade",
+      "sun"
+    ],
+    "Garden-A": [
+      "sun",
+      "sun",
+      "sun",
+      "shade",
+      "sun"
+    ],
+    "ABC-B": [
+      "shade",
+      "shade",
+      "shade",
+      "shade",
+      "sun"
+    ],
+    "unloaded": [
+      "shade",
+      "sun",
+      "shade",
+      "shade",
+      "sun"
+    ]
+  },
+  "delta": {
+    "Garden-A": 4.285714285714285,
+    "ABC-B": -4.0
+  }
+}
