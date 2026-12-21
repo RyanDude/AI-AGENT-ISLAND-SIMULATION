@@ -1,0 +1,5 @@
+# macOS folder attributes & metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
