@@ -1,3 +1,4 @@
+![alt text](image.png)
 # 雨汐岛 · Evolva & Mira
 
 **Project Tabula Rasa（白板计划）｜第一阶段 · V8「屋檐下」｜观察截至岛上第 107 天 16:00**
